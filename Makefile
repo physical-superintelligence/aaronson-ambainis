@@ -25,7 +25,7 @@ build:
 
 # Print the axioms on which the final theorems depend and check the list.
 axioms:
-	./scripts/print_axioms.sh 2>&1 | tee axiom-report.txt
+	bash -o pipefail -c './scripts/print_axioms.sh 2>&1 | tee axiom-report.txt'
 	python3 scripts/check_axioms.py axiom-report.txt
 
 # Replay every declaration of the project through the kernel, outside the elaborator.
